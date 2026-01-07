@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decoded: The Obsidian Vault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Warm Neutral (Paper) with Obsidian Purple Accents -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: High-level definition (The "What").
+         2. The Architecture: Interactive comparison of Standard Apps vs. Obsidian (Local Folder).
+         3. The Format: Live Markdown Editor simulation (The "How").
+         4. The Network: Chart.js visualization of the Graph View (The "Why").
+         5. The Value Curve: Line chart showing knowledge compounding.
+         6. Ecosystem: Interactive cards for plugins.
+    -->
+    <!-- Visualization & Content Choices:
+         - Architecture: HTML/CSS Grid to show "Cloud Database" vs "Local Folder". Goal: Clarity on privacy/ownership.
+         - Markdown: JS-driven text input/output. Goal: Show simplicity of plain text.
+         - Graph View: Chart.js Scatter plot. Goal: Simulate the visual linking of notes.
+         - Value Curve: Chart.js Line chart. Goal: Visualize the Zettelkasten benefit.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        /* Chart Container Styling per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+
+        /* Custom Scrollbar for inner content */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        /* Tab Transitions */
+        .tab-content {
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        body {
+            background-color: #fafaf9; /* Warm neutral background */
+            color: #1c1917;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-purple-200 selection:text-purple-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">💎</span>
+                    <span class="font-bold text-xl tracking-tight text-stone-800">Obsidian<span class="text-purple-600">Vault</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                    <a href="#definition" class="hover:text-purple-600 transition-colors">Definition</a>
+                    <a href="#structure" class="hover:text-purple-600 transition-colors">Structure</a>
+                    <a href="#markdown" class="hover:text-purple-600 transition-colors">Markdown</a>
+                    <a href="#graph" class="hover:text-purple-600 transition-colors">The Graph</a>
+                    <a href="#value" class="hover:text-purple-600 transition-colors">Value</a>
+                </div>
+                <button onclick="document.getElementById('definition').scrollIntoView()" class="bg-stone-900 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700 transition-colors shadow-lg">
+                    Start Exploring
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- Section 1: Hero / Definition -->
+        <section id="definition" class="text-center space-y-6">
+            <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wide mb-4">
+                Research Report: Knowledge Management
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-stone-900 tracking-tight leading-tight">
+                It's Not an App.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">It's Just a Folder.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-stone-600 leading-relaxed">
+                An <strong>Obsidian Vault</strong> is a local folder on your computer containing plain text Markdown files. Unlike proprietary cloud apps that lock your data in a database, Obsidian sits on top of your local files, giving you 100% ownership and longevity.
+            </p>
+            
+            <!-- Interactive Cards: The 3 Pillars -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 text-left">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="highlightSection('local-card')">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🔒</div>
+                    <h3 class="font-bold text-lg text-stone-800 mb-2">Local First</h3>
+                    <p class="text-stone-500 text-sm">Your data lives on your hard drive, not a cloud server. You control the privacy and backup.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="highlightSection('link-card')">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🔗</div>
+                    <h3 class="font-bold text-lg text-stone-800 mb-2">Linked Thought</h3>
+                    <p class="text-stone-500 text-sm">Connect ideas bi-directionally. Create a web of knowledge rather than a linear stack of notes.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="highlightSection('text-card')">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">📄</div>
+                    <h3 class="font-bold text-lg text-stone-800 mb-2">Plain Text</h3>
+                    <p class="text-stone-500 text-sm">Files are saved as <code>.md</code>. Readable by any text editor, ensuring data longevity for decades.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Structure & Architecture -->
+        <section id="structure" class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+            <div class="p-8 border-b border-stone-100">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">The Architecture: OS vs. App</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    Most note apps hide your data. Obsidian reflects reality. The "Vault" in the app mirrors the actual folder structure on your Operating System perfectly. Interact with the toggle below to see the relationship.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 min-h-[400px]">
+                <!-- Left: OS View -->
+                <div class="bg-stone-100 p-6 border-r border-stone-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-stone-500 uppercase text-xs tracking-wider">Your Computer (Finder / Explorer)</h3>
+                        <span class="text-xs bg-stone-200 px-2 py-1 rounded text-stone-600">System View</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm p-4 h-full font-mono text-sm space-y-2 border border-stone-200">
+                        <div class="flex items-center text-stone-800"><span class="mr-2">📁</span> Documents</div>
+                        <div class="flex items-center text-stone-800 pl-4 border-l-2 border-stone-200"><span class="mr-2">📁</span> My Vault</div>
+                        <div class="flex items-center text-stone-600 pl-8 border-l-2 border-stone-200 py-1 hover:bg-blue-50 cursor-default rounded transition-colors"><span class="mr-2">📄</span> Daily Notes.md</div>
+                        <div class="flex items-center text-stone-600 pl-8 border-l-2 border-stone-200 py-1 hover:bg-blue-50 cursor-default rounded transition-colors"><span class="mr-2">📄</span> Project Alpha.md</div>
+                        <div class="flex items-center text-stone-600 pl-8 border-l-2 border-stone-200 py-1 hover:bg-blue-50 cursor-default rounded transition-colors"><span class="mr-2">📄</span> Ideas.md</div>
+                        <div class="flex items-center text-stone-800 pl-4 border-l-2 border-stone-200 mt-2"><span class="mr-2">📁</span> Images</div>
+                        <div class="flex items-center text-stone-600 pl-8 border-l-2 border-stone-200 py-1 hover:bg-blue-50 cursor-default rounded transition-colors"><span class="mr-2">🖼️</span> diagram.png</div>
+                    </div>
+                </div>
+
+                <!-- Right: Obsidian View -->
+                <div class="bg-stone-900 p-6 text-stone-300">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-stone-500 uppercase text-xs tracking-wider">Obsidian App Interface</h3>
+                        <span class="text-xs bg-purple-900 text-purple-200 px-2 py-1 rounded">App View</span>
+                    </div>
+                    <div class="h-full flex flex-col">
+                        <div class="flex-1 bg-stone-800/50 rounded-lg p-4 border border-stone-700 space-y-3">
+                            <div class="flex items-center text-stone-100 font-semibold"><span class="mr-2 opacity-50">📂</span> My Vault</div>
+                            <div class="pl-4 space-y-2">
+                                <div class="flex items-center hover:bg-purple-500/20 p-1 rounded cursor-pointer transition-colors">
+                                    <span class="mr-2 opacity-70">📝</span> Daily Notes
+                                </div>
+                                <div class="flex items-center hover:bg-purple-500/20 p-1 rounded cursor-pointer transition-colors bg-purple-500/10 border-l-2 border-purple-500">
+                                    <span class="mr-2 opacity-70">📝</span> Project Alpha
+                                </div>
+                                <div class="flex items-center hover:bg-purple-500/20 p-1 rounded cursor-pointer transition-colors">
+                                    <span class="mr-2 opacity-70">📝</span> Ideas
+                                </div>
+                                <div class="flex items-center hover:bg-purple-500/20 p-1 rounded cursor-pointer transition-colors">
+                                    <span class="mr-2 opacity-70">📁</span> Images
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-xs text-stone-500 text-center">
+                            Changes in the App = Changes on the Disk. Instant Sync.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Markdown (The Format) -->
+        <section id="markdown" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-4 space-y-4">
+                <h2 class="text-3xl font-bold text-stone-900">Markdown Magic</h2>
+                <p class="text-stone-600">
+                    Obsidian uses <strong>Markdown</strong>, a lightweight formatting language. It allows you to write formatted text using simple symbols, keeping your hands on the keyboard.
+                </p>
+                <div class="bg-purple-50 p-4 rounded-lg border border-purple-100">
+                    <h4 class="font-bold text-purple-900 mb-2">Try it yourself:</h4>
+                    <p class="text-sm text-purple-800 mb-2">Type in the editor. Watch the preview update.</p>
+                    <ul class="text-xs text-purple-700 space-y-1 list-disc pl-4">
+                        <li><code># Heading</code></li>
+                        <li><code>**Bold**</code></li>
+                        <li><code>[[Link to Note]]</code></li>
+                        <li><code>- List item</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden flex flex-col md:flex-row h-96">
+                <!-- Editor Input -->
+                <textarea id="markdown-input" class="flex-1 bg-stone-50 p-6 font-mono text-sm text-stone-800 resize-none focus:outline-none focus:ring-2 focus:ring-purple-500/20 border-r border-stone-200" spellcheck="false">
+# Project Alpha
+
+This is a **bold statement**. 
+
+We are researching [[Knowledge Graphs]].
+
+- Idea 1
+- Idea 2
+</textarea>
+                <!-- Editor Output -->
+                <div id="markdown-preview" class="flex-1 bg-white p-6 overflow-y-auto prose prose-sm prose-stone">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: The Graph (Visualization) -->
+        <section id="graph" class="space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-end border-b border-stone-200 pb-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-stone-900">The Graph View</h2>
+                    <p class="text-stone-600 max-w-2xl mt-2">
+                        This is Obsidian's signature feature. It visualizes the connections between your notes. 
+                        Unlike folders (hierarchy), the graph shows <strong>relationships</strong> (network), mimicking how your brain actually works.
+                    </p>
+                </div>
+                <div class="text-right mt-4 md:mt-0">
+                    <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Visualization Mode</div>
+                    <div class="inline-flex bg-stone-100 rounded-lg p-1">
+                        <button onclick="updateGraph('cluster')" class="px-3 py-1 text-sm rounded-md font-medium text-stone-700 hover:bg-white shadow-sm transition-all">Clusters</button>
+                        <button onclick="updateGraph('timeline')" class="px-3 py-1 text-sm rounded-md font-medium text-stone-500 hover:text-stone-700 hover:bg-white transition-all">Timeline</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-stone-900 rounded-2xl p-4 shadow-xl border border-stone-700">
+                <div class="chart-container">
+                    <canvas id="graphChart"></canvas>
+                </div>
+                <div class="flex justify-center gap-6 mt-4 text-xs text-stone-400">
+                    <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-purple-500 mr-2"></span> Concepts</div>
+                    <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-400 mr-2"></span> Daily Notes</div>
+                    <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-emerald-400 mr-2"></span> People</div>
+                    <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-amber-400 mr-2"></span> Sources</div>
+                </div>
+            </div>
+            <p class="text-center text-sm text-stone-500 italic">
+                Interactive Demo: Hover over nodes to see potential connections. In the real app, lines physically connect these nodes.
+            </p>
+        </section>
+
+        <!-- Section 5: The Value (Line Chart) -->
+        <section id="value" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white p-8 rounded-2xl border border-stone-200 shadow-sm">
+            <div>
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">The "Compound Interest" of Knowledge</h2>
+                <p class="text-stone-600 mb-6 leading-relaxed">
+                    In standard note-taking apps, the value of your notebook grows <strong>linearly</strong> (100 notes = 100 units of value).
+                    <br><br>
+                    In an Obsidian Vault, using the <strong>Zettelkasten</strong> method (linking notes), value grows <strong>exponentially</strong>. 
+                    Old notes become more valuable as you connect new notes to them, creating a web of insight that is greater than the sum of its parts.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 font-bold mr-3">1</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Collector's Fallacy</h4>
+                            <p class="text-sm text-stone-500">Storing notes without links creates a "graveyard" of information.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold mr-3">2</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Connection Engine</h4>
+                            <p class="text-sm text-stone-500">Linking creates "idea collisions," sparking creativity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-stone-50 rounded-xl p-6 border border-stone-200">
+                <h3 class="text-sm font-bold text-stone-500 uppercase tracking-wider mb-4 text-center">Value Over Time</h3>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-12 border-t border-stone-800">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold text-white mb-4">Ready to build your vault?</h2>
+            <p class="mb-8 max-w-lg mx-auto">Obsidian is free for personal use. Start with a single folder, a single note, and let it grow.</p>
+            <div class="text-sm opacity-50">
+                Generated Interactive Guide • No external images used • Pure Code
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Markdown Simulation Logic ---
+        const mdInput = document.getElementById('markdown-input');
+        const mdPreview = document.getElementById('markdown-preview');
+
+        function parseMarkdown(text) {
+            let html = text
+                // Escape HTML
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                // Headers
+                .replace(/^# (.*$)/gim, '<h1 class="text-2xl font-bold text-stone-800 mb-2 border-b border-stone-200 pb-2">$1</h1>')
+                .replace(/^## (.*$)/gim, '<h2 class="text-xl font-bold text-stone-800 mb-2">$1</h2>')
+                // Bold
+                .replace(/\*\*(.*)\*\*/gim, '<strong class="text-purple-700">$1</strong>')
+                // Italic
+                .replace(/\*(.*)\*/gim, '<em>$1</em>')
+                // Wiki Links [[...]]
+                .replace(/\[\[(.*?)\]\]/gim, '<span class="text-purple-600 underline cursor-pointer hover:text-purple-800 bg-purple-50 px-1 rounded">📄 $1</span>')
+                // Lists
+                .replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-stone-700">$1</li>')
+                // Line breaks
+                .replace(/\n/gim, '<br>');
+            return html;
+        }
+
+        mdInput.addEventListener('input', (e) => {
+            mdPreview.innerHTML = parseMarkdown(e.target.value);
+        });
+
+        // Initialize Markdown Preview
+        mdPreview.innerHTML = parseMarkdown(mdInput.value);
+
+
+        // --- 2. Chart.js: The Knowledge Graph (Scatter Plot) ---
+        const ctxGraph = document.getElementById('graphChart').getContext('2d');
+        
+        // Generate random nodes mimicking a knowledge graph cluster
+        function generateNodes(count, centerX, centerY, spread, color) {
+            return Array.from({length: count}, () => ({
+                x: centerX + (Math.random() - 0.5) * spread,
+                y: centerY + (Math.random() - 0.5) * spread,
+                r: 5 + Math.random() * 10, // radius based on "content length"
+                category: color
+            }));
+        }
+
+        const nodesConcepts = generateNodes(15, 20, 20, 30, '#8b5cf6'); // Purple
+        const nodesDaily = generateNodes(25, -20, -10, 40, '#60a5fa'); // Blue
+        const nodesPeople = generateNodes(10, 0, 30, 20, '#34d399'); // Emerald
+        const nodesSources = generateNodes(12, 30, -20, 25, '#fbbf24'); // Amber
+
+        const graphData = {
+            datasets: [
+                { label: 'Concepts', data: nodesConcepts, backgroundColor: '#8b5cf6' },
+                { label: 'Daily Notes', data: nodesDaily, backgroundColor: '#60a5fa' },
+                { label: 'People', data: nodesPeople, backgroundColor: '#34d399' },
+                { label: 'Sources', data: nodesSources, backgroundColor: '#fbbf24' }
+            ]
+        };
+
+        let graphChart = new Chart(ctxGraph, {
+            type: 'bubble',
+            data: graphData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => `Note: ${['Idea', 'Meeting', 'Book', 'Project'][Math.floor(Math.random()*4)]} #${context.dataIndex}`
+                        }
+                    }
+                },
+                scales: {
+                    x: { display: false, grid: { display: false } },
+                    y: { display: false, grid: { display: false } }
+                },
+                layout: { padding: 20 },
+                elements: {
+                    point: {
+                        hoverRadius: 15,
+                        hoverBorderWidth: 2,
+                        hoverBorderColor: 'white'
+                    }
+                }
+            }
+        });
+
+        function updateGraph(mode) {
+            if (mode === 'timeline') {
+                // Simulate organizing by time (linear x-axis)
+                graphChart.data.datasets.forEach((dataset, i) => {
+                    dataset.data.forEach((point, j) => {
+                        point.x = (j * 5) + (i * 20); // spread linearly
+                        point.y = (Math.random() - 0.5) * 10; // flatten y
+                    });
+                });
+            } else {
+                // Return to cluster
+                // Simplified reset for demo purposes, realistically would re-generate or store original pos
+                graphChart.data.datasets[0].data = generateNodes(15, 20, 20, 30, '#8b5cf6');
+                graphChart.data.datasets[1].data = generateNodes(25, -20, -10, 40, '#60a5fa');
+                graphChart.data.datasets[2].data = generateNodes(10, 0, 30, 20, '#34d399');
+                graphChart.data.datasets[3].data = generateNodes(12, 30, -20, 25, '#fbbf24');
+            }
+            graphChart.update({duration: 800, easing: 'easeOutQuart'});
+        }
+
+
+        // --- 3. Chart.js: Growth Value (Line Chart) ---
+        const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+        
+        new Chart(ctxGrowth, {
+            type: 'line',
+            data: {
+                labels: ['Month 1', 'Month 3', 'Month 6', 'Month 12', 'Month 24'],
+                datasets: [
+                    {
+                        label: 'Obsidian (Networked)',
+                        data: [10, 25, 60, 150, 400],
+                        borderColor: '#7c3aed', // Purple
+                        backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3
+                    },
+                    {
+                        label: 'Standard App (Linear)',
+                        data: [10, 30, 50, 80, 120],
+                        borderColor: '#9ca3af', // Gray
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Value / Insight' },
+                        grid: { color: '#f3f4f6' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                }
+            }
+        });
+
+        // --- 4. Simple Interaction for Cards ---
+        function highlightSection(id) {
+            // Visual feedback function for the cards in Hero section
+            // In a full app, this might scroll to details
+            console.log("Section clicked:", id);
+        }
+
+    </script>
+</body>
+</html>
